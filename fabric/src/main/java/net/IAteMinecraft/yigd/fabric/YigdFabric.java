@@ -1,7 +1,5 @@
 package net.IAteMinecraft.yigd.fabric;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.IAteMinecraft.yigd.Yigd;
 import net.fabricmc.api.ModInitializer;
 

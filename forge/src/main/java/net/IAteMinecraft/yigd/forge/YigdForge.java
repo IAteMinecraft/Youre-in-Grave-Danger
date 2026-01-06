@@ -1,7 +1,5 @@
 package net.IAteMinecraft.yigd.forge;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
 import net.IAteMinecraft.yigd.Yigd;
 import dev.architectury.platform.forge.EventBuses;
 import net.IAteMinecraft.yigd.client.YigdClient;
