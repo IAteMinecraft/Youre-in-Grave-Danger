@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.IAteMinecraft.yigd.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "CompassItemMixin",
+    "LivingEntityMixin",
+    "ServerPlayerEntityMixin",
+    "WorldChunkMixin"
+  ],
+  "client": [
+    "AbstractConfigScreenMixin",
+    "CompassModelMixin",
+    "WorldRendererMixin",
+    "accessor.WorldRendererAccessor"
+  ],
+  "server": [
+    "MinecraftDedicatedServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
