@@ -4,7 +4,9 @@ package net.IAteMinecraft.yigd.compat;
 //import net.IAteMinecraft.yigd.compat.misc_compat_mods.OrpheusCompat;
 //import net.IAteMinecraft.yigd.compat.misc_compat_mods.RespawnObelisksCompat;
 //import net.IAteMinecraft.yigd.compat.misc_compat_mods.TwilightCompat;
-//import net.IAteMinecraft.yigd.config.CompatConfig;
+import dev.architectury.platform.Platform;
+import net.IAteMinecraft.yigd.config.CompatConfig;
+import net.IAteMinecraft.yigd.config.YigdConfig;
 import net.IAteMinecraft.yigd.events.LoadModCompatEvent;
 
 // net.fabricmc.loader.api.FabricLoader;
@@ -19,44 +21,43 @@ public interface InvModCompat<T> {
     List<InvModCompat<?>> invCompatMods = new ArrayList<>();
     static void reloadModCompat() {
         invCompatMods.clear();
-        /*FabricLoader loader = FabricLoader.getInstance();
         CompatConfig compatConfig = YigdConfig.getConfig().compatConfig;
 
-        boolean accessoriesLoaded = compatConfig.enableAccessoriesCompat && loader.isModLoaded("accessories");
+        //boolean accessoriesLoaded = compatConfig.enableAccessoriesCompat && Platform.isModLoaded("accessories");
 
-        boolean trinketsPresent = compatConfig.enableTrinketsCompat && loader.isModLoaded("trinkets");
+        boolean trinketsPresent = compatConfig.enableTrinketsCompat && Platform.isModLoaded("trinkets");
 
-        if (accessoriesLoaded)
-            invCompatMods.add(new AccessoriesCompat());
-        if (trinketsPresent && !loader.isModLoaded("tclayer"))
+        //if (accessoriesLoaded)
+        //    invCompatMods.add(new AccessoriesCompat());
+        if (trinketsPresent && !Platform.isModLoaded("tclayer"))
             invCompatMods.add(new TrinketsCompat());
-        if (compatConfig.enableInventorioCompat && loader.isModLoaded("inventorio"))
-            invCompatMods.add(new InventorioCompat());
-        if (loader.isModLoaded("travelersbackpack")) {
-            if (compatConfig.enableTravelersBackpackCompat && !(trinketsPresent && TravelersBackpackCompat.isTrinketIntegrationEnabled()))
-                invCompatMods.add(new TravelersBackpackCompat());
-        }
-        if (compatConfig.enableLevelzCompat && loader.isModLoaded("levelz"))
-            invCompatMods.add(new LevelzCompat());
-        if (compatConfig.enableNumismaticOverhaulCompat && loader.isModLoaded("numismatic-overhaul"))
-            invCompatMods.add(new NumismaticOverhaulCompat());
-        if (compatConfig.enableOriginsInventoryCompat && loader.isModLoaded("apoli"))
-            invCompatMods.add(new OriginsCompat());
-        if (loader.isModLoaded("beansbackpacks")) {
-            if (trinketsPresent || compatConfig.enableBeansBackpacksCompat)
-                BeansBackpacksCompat.prepForTrinkets();
-            if (compatConfig.enableBeansBackpacksCompat)
-                invCompatMods.add(new BeansBackpacksCompat());
-        }
+        //if (compatConfig.enableInventorioCompat && Platform.isModLoaded("inventorio"))
+        //    invCompatMods.add(new InventorioCompat());
+        //if (Platform.isModLoaded("travelersbackpack")) {
+        //    if (compatConfig.enableTravelersBackpackCompat && !(trinketsPresent && TravelersBackpackCompat.isTrinketIntegrationEnabled()))
+        //        invCompatMods.add(new TravelersBackpackCompat());
+        //}
+        //if (compatConfig.enableLevelzCompat && Platform.isModLoaded("levelz"))
+        //    invCompatMods.add(new LevelzCompat());
+        //if (compatConfig.enableNumismaticOverhaulCompat && Platform.isModLoaded("numismatic-overhaul"))
+        //    invCompatMods.add(new NumismaticOverhaulCompat());
+        //if (compatConfig.enableOriginsInventoryCompat && Platform.isModLoaded("apoli"))
+        //    invCompatMods.add(new OriginsCompat());
+        //if (Platform.isModLoaded("beansbackpacks")) {
+        //    if (trinketsPresent || compatConfig.enableBeansBackpacksCompat)
+        //        BeansBackpacksCompat.prepForTrinkets();
+        //    if (compatConfig.enableBeansBackpacksCompat)
+        //        invCompatMods.add(new BeansBackpacksCompat());
+        //}
 
-        if (compatConfig.enableProtectionApiCompat && loader.isModLoaded("common-protection-api"))
-            CommonProtectionApiCompat.init();
-        if (loader.isModLoaded("orpheus"))
-            OrpheusCompat.init();
-        if (compatConfig.enableRespawnObelisksCompat && loader.isModLoaded("respawnobelisks"))
-            RespawnObelisksCompat.init();
-        if (loader.isModLoaded("twilightforest"))
-            TwilightCompat.init();*/
+        //if (compatConfig.enableProtectionApiCompat && Platform.isModLoaded("common-protection-api"))
+        //    CommonProtectionApiCompat.init();
+        //if (Platform.isModLoaded("orpheus"))
+        //    OrpheusCompat.init();
+        //if (compatConfig.enableRespawnObelisksCompat && Platform.isModLoaded("respawnobelisks"))
+        //    RespawnObelisksCompat.init();
+        //if (Platform.isModLoaded("twilightforest"))
+        //    TwilightCompat.init();
 
         LoadModCompatEvent.EVENT.invoker().onLoadModCompat(invCompatMods);
     }

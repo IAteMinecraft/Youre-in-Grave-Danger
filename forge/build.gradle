@@ -39,10 +39,18 @@ dependencies {
 
     modImplementation "dev.architectury:architectury-forge:$rootProject.architectury_api_version"
 
+    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.6"))
+
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
 
     modApi("me.shedaniel.cloth:cloth-config-forge:${project.config_version}")
+
+    modImplementation include("io.github.cottonmc:LibGui-forge:${project.lib_gui_version}")
+
+    implementation(include("io.github.llamalad7:mixinextras-forge:0.3.6"))
+
+    forgeRuntimeLibrary "blue.endless:jankson:1.2.3"
 }
 
 processResources {

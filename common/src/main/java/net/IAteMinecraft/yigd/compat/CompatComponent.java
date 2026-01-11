@@ -16,7 +16,7 @@ import net.minecraft.util.math.Vec3d;
 import java.util.function.Predicate;
 
 public abstract class CompatComponent<T> {
-    protected T inventory;
+    public T inventory;
 
     public CompatComponent(ServerPlayerEntity player) {
         this.inventory = this.getInventory(player);

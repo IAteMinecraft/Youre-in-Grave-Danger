@@ -30,8 +30,11 @@ subprojects {
         // See https://docs.gradle.org/current/userguide/declaring_repositories.html
         // for more information about repositories.
         maven {
-            name = "CottonMC"
-            url = "https://server.bbkr.space/artifactory/libs-release"
+            url = uri(layout.buildDirectory.dir("C:\\codeGoofing\\Java\\MavenRepo")) // local Maven repo
+            content {
+                includeGroup "io.github.cottonmc"
+                includeGroup "io.github.juuxel"
+            }
         }
         maven { url "https://maven.shedaniel.me/" }
     }
